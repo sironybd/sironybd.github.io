@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>sironybd.apps — Web Apps &amp; Utilities</title>
+    <meta
+      name="description"
+      content="A collection of free, lightweight web apps and browser utilities by sironybd."
+    />
+    <meta property="og:title" content="sironybd.apps — Web Apps &amp; Utilities" />
+    <meta
+      property="og:description"
+      content="A collection of free, lightweight web apps and browser utilities by sironybd."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('sironybd-theme');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+    <style>
+      :root {
+        --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          Roboto, "Helvetica Neue", Arial, sans-serif;
+        --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+        /* Dark Mode (Default) — Obsidian & Slate Neutrals with Cobalt Accent */
+        --bg-canvas: #090b10;
+        --bg-glow-1: rgba(56, 189, 248, 0.10);
+        --bg-glow-2: rgba(99, 102, 241, 0.08);
+        --bg-nav: rgba(9, 11, 16, 0.72);
+        --bg-card: rgba(17, 21, 30, 0.68);
+        --bg-card-hover: rgba(23, 28, 40, 0.86);
+        --bg-subtle: rgba(255, 255, 255, 0.04);
+        --bg-subtle-hover: rgba(255, 255, 255, 0.08);
+        --bg-strip: rgba(17, 21, 30, 0.52);
+
+        --border-hairline: rgba(255, 255, 255, 0.09);
+        --border-hover: rgba(255, 255, 255, 0.18);
+        --border-focus: #38bdf8;
+
+        --text-primary: #f3f5f9;
+        --text-secondary: #9aa4b6;
+        --text-muted: #707b8f;
+
+        --accent-primary: #38bdf8;
+        --accent-primary-hover: #7dd3fc;
+        --accent-on-primary: #06131f;
+
+        --icon-lang-bg: rgba(56, 189, 248, 0.12);
+        --icon-lang-fg: #38bdf8;
+        --icon-gold-bg: rgba(245, 158, 11, 0.12);
+        --icon-gold-fg: #fbbf24;
+        --icon-util-bg: rgba(16, 185, 129, 0.12);
+        --icon-util-fg: #34d399;
+
+        --shadow-card: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+        --shadow-card-hover: 0 20px 44px -14px rgba(0, 0, 0, 0.72);
+
+        --radius-card: 16px;
+        --radius-btn: 10px;
+        --radius-tag: 6px;
+        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      html[data-theme="light"] {
+        --bg-canvas: #f6f7fa;
+        --bg-glow-1: rgba(2, 132, 199, 0.08);
+        --bg-glow-2: rgba(79, 70, 229, 0.06);
+        --bg-nav: rgba(246, 247, 250, 0.80);
+        --bg-card: rgba(255, 255, 255, 0.82);
+        --bg-card-hover: rgba(255, 255, 255, 0.96);
+        --bg-subtle: rgba(15, 23, 42, 0.045);
+        --bg-subtle-hover: rgba(15, 23, 42, 0.085);
+        --bg-strip: rgba(255, 255, 255, 0.68);
+
+        --border-hairline: rgba(15, 23, 42, 0.09);
+        --border-hover: rgba(15, 23, 42, 0.18);
+        --border-focus: #0284c7;
+
+        --text-primary: #0f172a;
+        --text-secondary: #475569;
+        --text-muted: #64748b;
+
+        --accent-primary: #0284c7;
+        --accent-primary-hover: #0369a1;
+        --accent-on-primary: #ffffff;
+
+        --icon-lang-bg: rgba(2, 132, 199, 0.10);
+        --icon-lang-fg: #0284c7;
+        --icon-gold-bg: rgba(217, 119, 6, 0.10);
+        --icon-gold-fg: #b45309;
+        --icon-util-bg: rgba(5, 150, 105, 0.10);
+        --icon-util-fg: #047857;
+
+        --shadow-card: 0 8px 24px -10px rgba(15, 23, 42, 0.08);
+        --shadow-card-hover: 0 18px 38px -12px rgba(15, 23, 42, 0.14);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        font-family: var(--font-sans);
+        background-color: var(--bg-canvas);
+        color: var(--text-primary);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      /* Subtle atmospheric backdrop gradients */
+      .backdrop {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: -1;
+        background:
+          radial-gradient(880px 440px at 18% -8%, var(--bg-glow-1), transparent 70%),
+          radial-gradient(760px 420px at 85% 4%, var(--bg-glow-2), transparent 70%);
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1140px;
+        margin: 0 auto;
+        padding-inline: 24px;
+      }
+
+      /* Focus Ring */
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--border-focus);
+        outline-offset: 2px;
+      }
+
+      /* Top Minimal Navbar */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        background-color: var(--bg-nav);
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .nav-inner {
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .brand {
+        font-size: 1.0625rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--text-primary);
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .brand-mark {
+        width: 26px;
+        height: 26px;
+        border-radius: 7px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--bg-subtle);
+        border: 1px solid var(--border-hairline);
+        color: var(--accent-primary);
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+      }
+
+      .theme-toggle {
+        width: 40px;
+        height: 40px;
+        border-radius: var(--radius-btn);
+        border: 1px solid var(--border-hairline);
+        background: var(--bg-subtle);
+        color: var(--text-secondary);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition:
+          background-color 160ms var(--ease-out),
+          color 160ms var(--ease-out),
+          border-color 160ms var(--ease-out),
+          transform 160ms var(--ease-out);
+      }
+
+      .theme-toggle:hover {
+        background: var(--bg-subtle-hover);
+        color: var(--text-primary);
+        border-color: var(--border-hover);
+      }
+
+      .theme-toggle:active {
+        transform: scale(0.96);
+      }
+
+      /* Show sun in dark mode (to switch to light), moon in light mode (to switch to dark) */
+      html[data-theme="dark"] .icon-moon,
+      html[data-theme="light"] .icon-sun {
+        display: none;
+      }
+
+      .nav-cv-link {
+        height: 40px;
+        padding: 0 14px;
+        border-radius: var(--radius-btn);
+        border: 1px solid var(--border-hairline);
+        background: transparent;
+        color: var(--text-secondary);
+        font-size: 0.875rem;
+        font-weight: 500;
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition:
+          background-color 160ms var(--ease-out),
+          color 160ms var(--ease-out),
+          border-color 160ms var(--ease-out);
+      }
+
+      .nav-cv-link:hover {
+        background: var(--bg-subtle);
+        color: var(--text-primary);
+        border-color: var(--border-hover);
+      }
+
+      /* Main Content */
+      main {
+        flex: 1 0 auto;
+        padding-top: 64px;
+        padding-bottom: 56px;
+      }
+
+      /* Hero */
+      .hero {
+        max-width: 680px;
+        margin-bottom: 48px;
+      }
+
+      .hero-title {
+        margin: 0 0 14px;
+        font-size: clamp(2.125rem, 4.2vw, 3.25rem);
+        font-weight: 750;
+        letter-spacing: -0.035em;
+        line-height: 1.1;
+        text-wrap: balance;
+        color: var(--text-primary);
+      }
+
+      .hero-subtitle {
+        margin: 0;
+        font-size: clamp(1rem, 1.5vw, 1.125rem);
+        color: var(--text-secondary);
+        line-height: 1.6;
+        letter-spacing: 0.005em;
+      }
+
+      /* App Grid */
+      .apps-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+        align-items: stretch;
+      }
+
+      .app-card {
+        display: flex;
+        flex-direction: column;
+        padding: 24px;
+        border-radius: var(--radius-card);
+        background: var(--bg-card);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid var(--border-hairline);
+        box-shadow: var(--shadow-card);
+        transition:
+          transform 200ms var(--ease-out),
+          background-color 200ms var(--ease-out),
+          border-color 200ms var(--ease-out),
+          box-shadow 200ms var(--ease-out);
+      }
+
+      .app-card:hover {
+        transform: translateY(-4px);
+        background: var(--bg-card-hover);
+        border-color: var(--border-hover);
+        box-shadow: var(--shadow-card-hover);
+      }
+
+      .card-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 22px;
+      }
+
+      .app-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        border: 1px solid var(--border-hairline);
+      }
+
+      .app-icon--lang {
+        background: var(--icon-lang-bg);
+        color: var(--icon-lang-fg);
+      }
+
+      .app-icon--gold {
+        background: var(--icon-gold-bg);
+        color: var(--icon-gold-fg);
+      }
+
+      .app-icon--util {
+        background: var(--icon-util-bg);
+        color: var(--icon-util-fg);
+      }
+
+      .category-badge {
+        font-size: 0.75rem;
+        font-weight: 550;
+        line-height: 1;
+        padding: 6px 10px;
+        border-radius: var(--radius-tag);
+        background: var(--bg-subtle);
+        border: 1px solid var(--border-hairline);
+        color: var(--text-secondary);
+        white-space: nowrap;
+        flex-shrink: 0;
+        letter-spacing: 0.01em;
+      }
+
+      .app-title {
+        margin: 0 0 10px;
+        font-size: 1.1875rem;
+        font-weight: 650;
+        letter-spacing: -0.02em;
+        line-height: 1.3;
+        color: var(--text-primary);
+      }
+
+      .app-desc {
+        margin: 0 0 28px;
+        font-size: 0.9375rem;
+        line-height: 1.6;
+        color: var(--text-secondary);
+        flex: 1 0 auto;
+      }
+
+      .card-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 18px;
+        border-top: 1px solid var(--border-hairline);
+      }
+
+      .btn-launch {
+        flex: 1 1 auto;
+        min-height: 40px;
+        padding: 8px 16px;
+        border-radius: var(--radius-btn);
+        background: var(--accent-primary);
+        color: var(--accent-on-primary);
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition:
+          background-color 160ms var(--ease-out),
+          transform 160ms var(--ease-out);
+      }
+
+      .btn-launch:hover {
+        background: var(--accent-primary-hover);
+      }
+
+      .btn-launch:active {
+        transform: scale(0.985);
+      }
+
+      .btn-github {
+        height: 40px;
+        padding: 0 12px;
+        border-radius: var(--radius-btn);
+        border: 1px solid var(--border-hairline);
+        background: var(--bg-subtle);
+        color: var(--text-secondary);
+        font-size: 0.8125rem;
+        font-weight: 550;
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition:
+          background-color 160ms var(--ease-out),
+          color 160ms var(--ease-out),
+          border-color 160ms var(--ease-out);
+      }
+
+      .btn-github:hover {
+        background: var(--bg-subtle-hover);
+        color: var(--text-primary);
+        border-color: var(--border-hover);
+      }
+
+      /* Secondary Strip above Footer */
+      .cv-strip-section {
+        margin-top: 56px;
+      }
+
+      .cv-strip {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 16px 22px;
+        border-radius: 12px;
+        background: var(--bg-strip);
+        border: 1px solid var(--border-hairline);
+      }
+
+      .cv-strip-text {
+        margin: 0;
+        font-size: 0.9375rem;
+        color: var(--text-secondary);
+      }
+
+      .cv-strip-link {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 8px 14px;
+        border-radius: 8px;
+        background: var(--bg-subtle);
+        border: 1px solid var(--border-hairline);
+        transition:
+          background-color 160ms var(--ease-out),
+          border-color 160ms var(--ease-out);
+      }
+
+      .cv-strip-link:hover {
+        background: var(--bg-subtle-hover);
+        border-color: var(--border-hover);
+      }
+
+      /* Minimal Footer */
+      .site-footer {
+        border-top: 1px solid var(--border-hairline);
+        padding: 24px 0;
+      }
+
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .copyright {
+        margin: 0;
+        font-size: 0.8125rem;
+        color: var(--text-muted);
+      }
+
+      .footer-links {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .footer-icon-link {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        color: var(--text-muted);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        transition:
+          background-color 160ms var(--ease-out),
+          color 160ms var(--ease-out);
+      }
+
+      .footer-icon-link:hover {
+        background: var(--bg-subtle);
+        color: var(--text-primary);
+      }
+
+      /* Responsive Breakpoints */
+      @media (max-width: 960px) {
+        .apps-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 680px) {
+        .container {
+          padding-inline: 16px;
+        }
+
+        main {
+          padding-top: 40px;
+          padding-bottom: 40px;
+        }
+
+        .hero {
+          margin-bottom: 32px;
+        }
+
+        .apps-grid {
+          grid-template-columns: 1fr;
+          gap: 18px;
+        }
+
+        .cv-strip {
+          flex-direction: column;
+          align-items: flex-start;
+          padding: 16px 18px;
+        }
+
+        .cv-strip-link {
+          min-height: 44px;
+          display: inline-flex;
+          align-items: center;
+        }
+
+        .theme-toggle,
+        .nav-cv-link,
+        .btn-launch,
+        .btn-github {
+          min-height: 44px;
+        }
+
+        .footer-inner {
+          flex-direction: row;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="backdrop" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="./" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+          </span>
+          <span>sironybd.apps</span>
+        </a>
+
+        <div class="nav-actions">
+          <button
+            type="button"
+            id="theme-toggle"
+            class="theme-toggle"
+            aria-label="Switch to light mode"
+            title="Toggle theme"
+          >
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
+
+          <a
+            href="https://sironybd.github.io/cv/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="nav-cv-link"
+          >
+            <span>View CV</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        <section class="hero" aria-labelledby="hero-heading">
+          <h1 id="hero-heading" class="hero-title">Web Apps &amp; Utilities</h1>
+          <p class="hero-subtitle">
+            A collection of free, lightweight web apps and browser utilities.
+          </p>
+        </section>
+
+        <section aria-label="Featured Applications">
+          <div class="apps-grid">
+            <!-- App 1: Chinese–Bangla Dictionary (HSK 3.0) -->
+            <article class="app-card">
+              <div class="card-top">
+                <div class="app-icon app-icon--lang" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m5 8 6 6" />
+                    <path d="m4 14 6-6 2-3" />
+                    <path d="M2 5h12" />
+                    <path d="M7 2h1" />
+                    <path d="m22 22-5-10-5 10" />
+                    <path d="M14 18h6" />
+                  </svg>
+                </div>
+                <span class="category-badge">Language &amp; Education</span>
+              </div>
+
+              <h2 class="app-title">Chinese–Bangla Dictionary (HSK 3.0)</h2>
+              <p class="app-desc">
+                An interactive Chinese–Bangla and Bangla–Chinese dictionary and HSK 3.0 vocabulary learning tool.
+              </p>
+
+              <div class="card-actions">
+                <a
+                  href="https://chinese-bangla-dictionary-hsk-3-0.ai.studio/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-launch"
+                >
+                  <span>Launch App</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </a>
+              </div>
+            </article>
+
+            <!-- App 2: Live Gold Rate Calculator -->
+            <article class="app-card">
+              <div class="card-top">
+                <div class="app-icon app-icon--gold" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="16" height="20" x="4" y="2" rx="2" />
+                    <line x1="8" x2="16" y1="6" y2="6" />
+                    <line x1="16" x2="16" y1="14" y2="18" />
+                    <path d="M16 10h.01" />
+                    <path d="M12 10h.01" />
+                    <path d="M8 10h.01" />
+                    <path d="M12 14h.01" />
+                    <path d="M8 14h.01" />
+                    <path d="M12 18h.01" />
+                    <path d="M8 18h.01" />
+                  </svg>
+                </div>
+                <span class="category-badge">Calculator</span>
+              </div>
+
+              <h2 class="app-title">Live Gold Rate Calculator</h2>
+              <p class="app-desc">
+                A fast, lightweight web utility to calculate gold sell rates quickly and accurately.
+              </p>
+
+              <div class="card-actions">
+                <a
+                  href="https://sironybd.github.io/gold/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-launch"
+                >
+                  <span>Launch App</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </a>
+                <a
+                  href="https://github.com/sironybd/gold"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-github"
+                  aria-label="Live Gold Rate Calculator source code on GitHub"
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+                  </svg>
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- App 3: Facebook Friend Remover -->
+            <article class="app-card">
+              <div class="card-top">
+                <div class="app-icon app-icon--util" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <line x1="17" x2="22" y1="8" y2="13" />
+                    <line x1="22" x2="17" y1="8" y2="13" />
+                  </svg>
+                </div>
+                <span class="category-badge">Browser Utility</span>
+              </div>
+
+              <h2 class="app-title">Facebook Friend Remover</h2>
+              <p class="app-desc">
+                A simple JavaScript utility to help manage and clean up your Facebook friend list.
+              </p>
+
+              <div class="card-actions">
+                <a
+                  href="https://sironybd.github.io/Facebook-Friend-Remover/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-launch"
+                >
+                  <span>Launch App</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </a>
+                <a
+                  href="https://github.com/sironybd/Facebook-Friend-Remover"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-github"
+                  aria-label="Facebook Friend Remover source code on GitHub"
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+                  </svg>
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="cv-strip-section" aria-label="Curriculum Vitae">
+          <div class="cv-strip">
+            <p class="cv-strip-text">Looking for my professional profile or resume?</p>
+            <a
+              href="https://sironybd.github.io/cv/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cv-strip-link"
+            >
+              View My CV →
+            </a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="copyright">© 2026 sironybd</p>
+        <div class="footer-links">
+          <a
+            href="https://github.com/sironybd"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-icon-link"
+            aria-label="sironybd on GitHub"
+            title="GitHub"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+            </svg>
+          </a>
+          <a
+            href="mailto:sirony15@gmail.com"
+            class="footer-icon-link"
+            aria-label="Email sirony15@gmail.com"
+            title="Email"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var toggleBtn = document.getElementById('theme-toggle');
+
+        function updateLabel(theme) {
+          if (!toggleBtn) return;
+          toggleBtn.setAttribute(
+            'aria-label',
+            theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+          );
+        }
+
+        updateLabel(root.getAttribute('data-theme') || 'dark');
+
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', function () {
+            var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+            var next = current === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', next);
+            updateLabel(next);
+            try {
+              localStorage.setItem('sironybd-theme', next);
+            } catch (e) {}
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

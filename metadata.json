@@ -1,0 +1,6 @@
+{
+  "name": "sironybd.apps",
+  "description": "A collection of free, lightweight web apps and browser utilities by sironybd.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

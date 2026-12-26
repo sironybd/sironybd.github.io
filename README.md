@@ -13,6 +13,7 @@ A sleek, self-contained single-page hub showcasing free web apps, browser utilit
 | **Facebook Friend Remover** | Browser Utility | A simple JavaScript utility to help manage and clean up your Facebook friend list. | [Launch App](https://sironybd.github.io/Facebook-Friend-Remover/) · [Source](https://github.com/sironybd/Facebook-Friend-Remover) |
 | **IPTV — Smart Android TV App** | Android TV App | A YouTube-style Android TV APK app with pre-loaded editable M3U playlists, automatic working-channel scanning, latency filtering, live schedule overlays, and separate profiles. | [Get App](https://sironybd.github.io/iptv/) · [Source](https://github.com/sironybd/iptv) |
 | **HSK 3.0 Archive** | Textbooks & Audio | A digital archive of HSK 3.0 Levels 1–4 textbooks and synchronized audio playback, featuring interactive PDF companion reading, searchable vocabulary, and downloadable study packs. | [Open Archive](https://sironybd.github.io/hsk-v3/) · [Source](https://github.com/sironybd/hsk-v3) |
+| **IPTV Max — Android TV Live** | Android TV App | Smooth Android TV Live IPTV built for TV remotes and 2 GB RAM boxes, featuring 500-channel parallel scanning, XML/GZIP EPG TV guide, and multi-profile backup. | [Get App](https://sironybd.github.io/iptv-max/) · [Source](https://github.com/sironybd/iptv-max) |
 
 ## Features
 
